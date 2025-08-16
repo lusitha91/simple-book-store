@@ -1,8 +1,10 @@
+
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,8 +14,57 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use(express.static('public'));
 
-// Database file path
+
+// Database file paths
 const DB_FILE = path.join(__dirname, 'data', 'books.json');
+const USERS_FILE = path.join(__dirname, 'data', 'users.json');
+
+// In-memory session store
+const sessions = {};
+// Helper function to read users from JSON file
+function readUsers() {
+    try {
+        const data = fs.readFileSync(USERS_FILE, 'utf8');
+        return JSON.parse(data).users;
+    } catch (error) {
+        console.error('Error reading users:', error);
+        return [];
+    }
+}
+
+// Helper function to generate session token
+function generateToken() {
+    return crypto.randomBytes(32).toString('hex');
+}
+
+// Authentication middleware
+function authMiddleware(req, res, next) {
+    if (req.path === '/api/login') return next(); // Allow login without token
+    const token = req.headers['x-session-token'];
+    if (!token || !sessions[token]) {
+        return res.status(401).json({ error: 'Unauthorized: Invalid or missing session token' });
+    }
+    req.user = sessions[token];
+    next();
+}
+
+app.use('/api', authMiddleware);
+// POST /api/login - Authenticate user and return session token
+app.post('/api/login', (req, res) => {
+    const { username, password } = req.body;
+    if (!username || !password) {
+        return res.status(400).json({ error: 'Username and password required' });
+    }
+    const users = readUsers();
+    const user = users.find(u => u.username === username && u.password === password);
+    if (!user) {
+        return res.status(401).json({ error: 'Invalid credentials' });
+    }
+    // Generate session token
+    const token = generateToken();
+    sessions[token] = { username };
+    res.json({ token });
+});
 
 // Helper function to read books from JSON file
 function readBooks() {
@@ -46,7 +97,7 @@ function generateId() {
 
 // API Routes
 
-// GET /api/books - Get all books
+// GET /api/books - Get all books (protected)
 app.get('/api/books', (req, res) => {
     try {
         const books = readBooks();
@@ -56,7 +107,7 @@ app.get('/api/books', (req, res) => {
     }
 });
 
-// GET /api/books/:id - Get a specific book by ID
+// GET /api/books/:id - Get a specific book by ID (protected)
 app.get('/api/books/:id', (req, res) => {
     try {
         const books = readBooks();
@@ -72,7 +123,7 @@ app.get('/api/books/:id', (req, res) => {
     }
 });
 
-// POST /api/books - Create a new book
+// POST /api/books - Create a new book (protected)
 app.post('/api/books', (req, res) => {
     try {
         const { title, author, genre, publishedYear, description, isbn, pages, rating, coverImage } = req.body;
@@ -108,7 +159,7 @@ app.post('/api/books', (req, res) => {
     }
 });
 
-// PUT /api/books/:id - Update a book
+// PUT /api/books/:id - Update a book (protected)
 app.put('/api/books/:id', (req, res) => {
     try {
         const books = readBooks();
@@ -131,7 +182,7 @@ app.put('/api/books/:id', (req, res) => {
     }
 });
 
-// DELETE /api/books/:id - Delete a book
+// DELETE /api/books/:id - Delete a book (protected)
 app.delete('/api/books/:id', (req, res) => {
     try {
         const books = readBooks();
