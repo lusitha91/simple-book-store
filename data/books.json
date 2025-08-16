@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "genre": "Classic",
+    "publishedYear": 1925,
+    "description": "A story of the fabulously wealthy Jay Gatsby and his love for the beautiful Daisy Buchanan.",
+    "isbn": "978-0743273565",
+    "pages": 180,
+    "rating": 4.5,
+    "coverImage": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=400&fit=crop"
+  },
+  {
+    "id": "2",
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "genre": "Fiction",
+    "publishedYear": 1960,
+    "description": "The story of young Scout Finch and her father Atticus in a racially divided Alabama town.",
+    "isbn": "978-0446310789",
+    "pages": 281,
+    "rating": 4.8,
+    "coverImage": "https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=300&h=400&fit=crop"
+  },
+  {
+    "id": "3",
+    "title": "1984",
+    "author": "George Orwell",
+    "genre": "Dystopian",
+    "publishedYear": 1949,
+    "description": "A dystopian novel about totalitarianism and surveillance society.",
+    "isbn": "978-0451524935",
+    "pages": 328,
+    "rating": 4.6,
+    "coverImage": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=400&fit=crop"
+  },
+  {
+    "id": "4",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "genre": "Romance",
+    "publishedYear": 1813,
+    "description": "A romantic novel of manners that follows the emotional development of Elizabeth Bennet.",
+    "isbn": "978-0141439518",
+    "pages": 432,
+    "rating": 4.7,
+    "coverImage": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=300&h=400&fit=crop"
+  },
+  {
+    "id": "5",
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "genre": "Fantasy",
+    "publishedYear": 1937,
+    "description": "A fantasy novel about Bilbo Baggins, a hobbit who embarks on a quest with a group of dwarves.",
+    "isbn": "978-0547928241",
+    "pages": 366,
+    "rating": 4.9,
+    "coverImage": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=400&fit=crop"
+  },
+  {
+    "id": "6",
+    "title": "Test",
+    "author": "Author1",
+    "genre": "Non-Fiction",
+    "publishedYear": 2022,
+    "description": "Great book",
+    "isbn": "",
+    "pages": 0,
+    "rating": 0,
+    "coverImage": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=400&fit=crop"
+  }
+]

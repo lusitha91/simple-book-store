@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management System - Static Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #4a5568;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .book-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .book-info {
+            padding: 20px;
+        }
+
+        .book-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .book-author {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .book-genre {
+            background: #e2e8f0;
+            color: #4a5568;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .book-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #f6ad55;
+            font-weight: 600;
+        }
+
+        .star {
+            color: #f6ad55;
+        }
+
+        .book-year {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .search-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 8px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .demo-notice {
+            background: rgba(255, 193, 7, 0.1);
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .nav {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Book Management System</h1>
+            <div class="nav">
+                <a href="#" class="active">All Books</a>
+                <a href="#create">Add New Book</a>
+            </div>
+        </div>
+
+        <div class="demo-notice">
+            <strong>📋 Demo Mode:</strong> This is a static demonstration. To use the full application with create/edit/delete functionality, please install Node.js and run the server version.
+        </div>
+        
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search books by title, author, or genre..." id="searchInput">
+            <div class="filter-options">
+                <select class="filter-select" id="genreFilter">
+                    <option value="">All Genres</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Non-Fiction">Non-Fiction</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Science Fiction">Science Fiction</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Classic">Classic</option>
+                    <option value="Dystopian">Dystopian</option>
+                    <option value="Biography">Biography</option>
+                    <option value="History">History</option>
+                    <option value="Self-Help">Self-Help</option>
+                </select>
+                <select class="filter-select" id="ratingFilter">
+                    <option value="">All Ratings</option>
+                    <option value="4">4+ Stars</option>
+                    <option value="3">3+ Stars</option>
+                    <option value="2">2+ Stars</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="books-grid" id="booksGrid">
+            <!-- Books will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Sample book data (same as in data/books.json)
+        const books = [
+            {
+                "id": "1",
+                "title": "The Great Gatsby",
+                "author": "F. Scott Fitzgerald",
+                "genre": "Classic",
+                "publishedYear": 1925,
+                "description": "A story of the fabulously wealthy Jay Gatsby and his love for the beautiful Daisy Buchanan.",
+                "isbn": "978-0743273565",
+                "pages": 180,
+                "rating": 4.5,
+                "coverImage": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=400&fit=crop"
+            },
+            {
+                "id": "2",
+                "title": "To Kill a Mockingbird",
+                "author": "Harper Lee",
+                "genre": "Fiction",
+                "publishedYear": 1960,
+                "description": "The story of young Scout Finch and her father Atticus in a racially divided Alabama town.",
+                "isbn": "978-0446310789",
+                "pages": 281,
+                "rating": 4.8,
+                "coverImage": "https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=300&h=400&fit=crop"
+            },
+            {
+                "id": "3",
+                "title": "1984",
+                "author": "George Orwell",
+                "genre": "Dystopian",
+                "publishedYear": 1949,
+                "description": "A dystopian novel about totalitarianism and surveillance society.",
+                "isbn": "978-0451524935",
+                "pages": 328,
+                "rating": 4.6,
+                "coverImage": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=400&fit=crop"
+            },
+            {
+                "id": "4",
+                "title": "Pride and Prejudice",
+                "author": "Jane Austen",
+                "genre": "Romance",
+                "publishedYear": 1813,
+                "description": "A romantic novel of manners that follows the emotional development of Elizabeth Bennet.",
+                "isbn": "978-0141439518",
+                "pages": 432,
+                "rating": 4.7,
+                "coverImage": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=300&h=400&fit=crop"
+            },
+            {
+                "id": "5",
+                "title": "The Hobbit",
+                "author": "J.R.R. Tolkien",
+                "genre": "Fantasy",
+                "publishedYear": 1937,
+                "description": "A fantasy novel about Bilbo Baggins, a hobbit who embarks on a quest with a group of dwarves.",
+                "isbn": "978-0547928241",
+                "pages": 366,
+                "rating": 4.9,
+                "coverImage": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=400&fit=crop"
+            }
+        ];
+
+        function renderBookCard(book) {
+            const stars = '★'.repeat(Math.floor(book.rating)) + '☆'.repeat(5 - Math.floor(book.rating));
+            
+            return `
+                <div class="book-card" onclick="viewBookDetails('${book.id}')">
+                    <img src="${book.coverImage}" alt="${book.title}" class="book-cover" onerror="this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=400&fit=crop'">
+                    <div class="book-info">
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">by ${book.author}</p>
+                        <div class="book-meta">
+                            <span class="book-genre">${book.genre}</span>
+                            <div class="book-rating">
+                                <span class="star">${stars}</span>
+                                <span>${book.rating}</span>
+                            </div>
+                        </div>
+                        <p class="book-year">${book.publishedYear}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBooksGrid(booksToRender) {
+            const booksGrid = document.getElementById('booksGrid');
+            
+            if (booksToRender.length === 0) {
+                booksGrid.innerHTML = '<p style="text-align: center; color: white; grid-column: 1 / -1; font-size: 1.2rem;">No books found</p>';
+                return;
+            }
+            
+            booksGrid.innerHTML = booksToRender.map(book => renderBookCard(book)).join('');
+        }
+
+        function filterBooks() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const selectedGenre = document.getElementById('genreFilter').value;
+            const selectedRating = parseFloat(document.getElementById('ratingFilter').value) || 0;
+            
+            const filteredBooks = books.filter(book => {
+                const matchesSearch = !searchTerm || 
+                    book.title.toLowerCase().includes(searchTerm) ||
+                    book.author.toLowerCase().includes(searchTerm) ||
+                    book.genre.toLowerCase().includes(searchTerm);
+                
+                const matchesGenre = !selectedGenre || book.genre === selectedGenre;
+                const matchesRating = book.rating >= selectedRating;
+                
+                return matchesSearch && matchesGenre && matchesRating;
+            });
+            
+            renderBooksGrid(filteredBooks);
+        }
+
+        function viewBookDetails(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (book) {
+                const stars = '★'.repeat(Math.floor(book.rating)) + '☆'.repeat(5 - Math.floor(book.rating));
+                
+                alert(`
+📚 ${book.title}
+by ${book.author}
+
+📖 Genre: ${book.genre}
+📅 Published: ${book.publishedYear}
+📄 Pages: ${book.pages}
+📚 ISBN: ${book.isbn}
+⭐ Rating: ${stars} (${book.rating})
+
+📝 Description:
+${book.description}
+
+Note: This is a demo. In the full version, you would see a detailed page with edit/delete options.
+                `);
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBooksGrid(books);
+            
+            // Add event listeners for search and filter
+            document.getElementById('searchInput').addEventListener('input', filterBooks);
+            document.getElementById('genreFilter').addEventListener('change', filterBooks);
+            document.getElementById('ratingFilter').addEventListener('change', filterBooks);
+        });
+    </script>
+</body>
+</html>
